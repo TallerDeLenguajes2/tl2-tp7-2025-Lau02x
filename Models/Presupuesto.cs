@@ -15,5 +15,8 @@ public double MontoPresupuestoConIva()
     if(Detalle == null || !Detalle.Any()) return 0;
     return Detalle.Sum(det => det.Cantidad * det.Producto.Precio) * 0.21;
 }
-
+public int CantidadDeProductos()
+{
+    return Detalle.Sum(det=> det.Cantidad);
+}
 }
