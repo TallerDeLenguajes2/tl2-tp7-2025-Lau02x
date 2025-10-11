@@ -5,13 +5,15 @@ public string NombreDestinatario{get;set;}
 public DateTime FechaCreacion{get;set;}
 public List<PresupuestosDetalle> Detalle{get;set;}
 
-public float MontoPresupuesto()
+public double MontoPresupuesto()
 {
-    foreach (PresupuestoDetalle d in detalle)
-    {
-        
-    }
+    if(Detalle == null || !Detalle.Any()) return 0;
+    return Detalle.Sum(det => det.Cantidad * det.Producto.Precio);
 }
-
+public double MontoPresupuestoConIva()
+{
+    if(Detalle == null || !Detalle.Any()) return 0;
+    return Detalle.Sum(det => det.Cantidad * det.Producto.Precio) * 0.21;
+}
 
 }
